@@ -359,6 +359,15 @@ tbody tr:hover {
   color: var(--color-warning);
 }
 
+[role="note"].error {
+  border-left-style: double;
+  border-left-color: var(--color-error);
+}
+
+[role="note"].error strong {
+  color: var(--color-error);
+}
+
 main > div {
   display: grid;
   column-gap: var(--space-5);
