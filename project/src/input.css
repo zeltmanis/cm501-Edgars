@@ -23,6 +23,8 @@
   --text-h3: 1.25rem;
   --text-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
   --text-h1: clamp(2.25rem, 1.5rem + 4vw, 3.5rem);
+  --leading-body: 1.6;
+  --leading-heading: 1.2;
 
   /* one base step: p-1 = 0.25rem, p-2 = 0.5rem, p-4 = 1rem, p-6 = 1.5rem, p-8 = 2rem, p-12 = 3rem */
   --spacing: 0.25rem;
