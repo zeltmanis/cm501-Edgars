@@ -1,37 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scheme-light-dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Project · Edgars Zeltmanis</title>
   <meta name="description" content="Aura, my self-hosted AI assistant, and its roadmap.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+<body class="grid min-h-screen grid-rows-[auto_1fr_auto] bg-(image:--gradient-page) bg-fixed font-sans text-body leading-body text-text [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-brand">
+  <a class="absolute -top-full left-4 rounded-pill bg-brand px-4 py-2 text-on-brand focus:top-4" href="#main">Skip to main content</a>
 
-  <header>
-    <p><a href="index.html">Edgars Zeltmanis</a></p>
+  <header class="mx-auto flex w-full max-w-[70rem] flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <p class="font-semibold"><a href="index.html">Edgars Zeltmanis</a></p>
     <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="studies.html">Studies</a></li>
-        <li><a href="ai-project.html" aria-current="page">AI Project</a></li>
-        <li><a href="contact.html">Contact</a></li>
+      <ul class="flex flex-wrap gap-2">
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="index.html">Home</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="studies.html">Studies</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="ai-project.html" aria-current="page">AI Project</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main">
-    <h1>AI Project</h1>
-    <p>Aura is my self-hosted AI assistant and has been running for more than three months. Full details are on <a href="https://zeltmanis.com">zeltmanis.com</a>; a short overview and the roadmap follow here soon.</p>
+  <main id="main" class="mx-auto w-full max-w-[70rem] px-4">
+    <h1 class="my-[0.67em] text-h1 leading-heading font-medium tracking-[-0.02em]">AI Project</h1>
+    <p class="my-4 max-w-[65ch]">Aura is my self-hosted AI assistant and has been running for more than three months. Full details are on <a class="underline underline-offset-[0.2em] hover:text-text-muted" href="https://zeltmanis.com">zeltmanis.com</a>; a short overview and the roadmap follow here soon.</p>
 
   </main>
 
-  <footer>
+  <footer class="mx-auto w-full max-w-[70rem] border-t border-line px-4 py-8 text-text-muted">
     <address>
-      Edgars Zeltmanis · Munich, Germany · <a href="mailto:edgars@zeltmanis.com">edgars@zeltmanis.com</a>
+      Edgars Zeltmanis · Munich, Germany · <a class="text-text underline underline-offset-[0.2em] hover:text-text-muted" href="mailto:edgars@zeltmanis.com">edgars@zeltmanis.com</a>
     </address>
   </footer>
 </body>

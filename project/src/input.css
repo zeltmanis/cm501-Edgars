@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* The Mist tokens from styles.css. Names follow Tailwind's namespaces so each token
+   becomes a utility: --color-bg → bg-bg, --text-h1 → text-h1, --radius-card → rounded-card. */
+@theme {
+  --color-bg: #eef1f3;
+  --color-surface: rgb(255 255 255 / 0.75);
+  --color-text: #111215;
+  --color-text-muted: #5d646e;
+  --color-brand: #111215;
+  --color-brand-hover: #33363c;
+  --color-on-brand: #ffffff;
+  --color-success: #1e7d46;
+  --color-line: #dde3e8;
+  --color-glass-edge: rgb(255 255 255 / 0.9);
+  --color-field-border: #7b828c;
+
+  --gradient-page: linear-gradient(180deg, #e3eaef 0%, #f4f6f7 45%, #eef1f3 100%);
+  --gradient-shimmer: linear-gradient(120deg, #f9c6d3 0%, #f7d9a8 45%, #c9b8f0 100%);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-body: 1rem;
+  --text-h3: 1.25rem;
+  --text-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 4vw, 3.5rem);
+  --leading-body: 1.6;
+  --leading-heading: 1.2;
+
+  /* one base step: p-1 = 0.25rem, p-2 = 0.5rem, p-4 = 1rem, p-6 = 1.5rem, p-8 = 2rem, p-12 = 3rem */
+  --spacing: 0.25rem;
+
+  --radius-pill: 999px;
+  --radius-card: 1.5rem;
+  --radius-field: 0.75rem;
+  --shadow-card: 0 0.75rem 2rem rgb(30 40 50 / 0.08);
+  --blur-glass: 12px;
+}
+
+/* Dark mode swaps the token values once, exactly like styles.css, so the pages need no dark: classes. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #15191e;
+    --color-surface: rgb(35 41 49 / 0.8);
+    --color-text: #e6eaee;
+    --color-text-muted: #a2abb6;
+    --color-brand: #e6eaee;
+    --color-brand-hover: #c3cbd3;
+    --color-on-brand: #15191e;
+    --color-success: #5fca8c;
+    --color-line: #2b3239;
+    --color-field-border: #77818c;
+    --color-glass-edge: rgb(255 255 255 / 0.08);
+    --gradient-page: linear-gradient(180deg, #1b2027 0%, #13171b 45%, #15191e 100%);
+    --gradient-shimmer: linear-gradient(120deg, #5b3249 0%, #5e4526 45%, #3d3568 100%);
+    --shadow-card: 0 0.75rem 2rem rgb(0 0 0 / 0.4);
+  }
+}
