@@ -11,7 +11,9 @@
 
 **Changes over time:** Aura roadmap (e.g. starting conversations, web access), new projects and semester modules.
 
-**Later:** rebuilt with Astro and Tailwind CSS (EPA 3 and 5).
+**Build:** Tailwind CSS v4. In `project/`: `npm install`, then `npm run dev` while editing or `npm run build` before a commit. The built `css/tailwind.css` is committed because GitHub Pages does not run a build.
+
+**Later:** rebuilt with Astro (EPA 5).
 
 ## HTML baseline (Session 4 · prerequisite for EPA 3)
 
@@ -44,6 +46,6 @@ Fill in **where** each feature is used (file and element or line). Must items (M
 
 ## Design
 
-The website is designed for recruiters, lecturers and people interested in my work on Aura. I wanted it to feel calm, precise and trustworthy, while combining a warm personal touch with a technical look. I chose a light, misty background, frosted-glass cards and black pill-shaped elements, with the shimmer card as the only colourful accent. The layout uses a system font for faster loading, and all design values are defined as CSS tokens in `:root`. I followed a mobile-first approach, using two breakpoints at 40rem and 64rem, with a two-column layout for pages that include an image.
+The website is designed for recruiters, lecturers and people interested in my work on Aura. I wanted it to feel calm, precise and trustworthy, while combining a warm personal touch with a technical look. I chose a light, misty background, frosted-glass cards and black pill-shaped elements, with the shimmer card as the only colourful accent. The layout uses a system font for faster loading, and all design values are defined once as tokens in the `@theme` block of `src/input.css` (Tailwind CSS v4), which turns them into utility classes. I followed a mobile-first approach, using two breakpoints at 40rem and 64rem, with a two-column layout for pages that include an image.
 
-I tested the website at 320, 768, 1280 and 1920px widths and at 400% zoom, in light and dark mode, checked colour contrast for every colour combination in both modes, validated the HTML with the W3C validator and tested keyboard navigation, including the skip link and visible focus outlines. AI (Claude) explained CSS concepts, calculated contrast ratios, reviewed my code and built the style guide page and the dark mode colours from my tokens; the design decisions and the home page CSS are my own.
+I tested the website at 320, 768, 1280 and 1920px widths and at 400% zoom, in light and dark mode, checked colour contrast for every colour combination in both modes, validated the HTML with the W3C validator and tested keyboard navigation, including the skip link and visible focus outlines. AI (Claude) explained CSS concepts, calculated contrast ratios, reviewed my code and built the style guide page and the dark mode colours from my tokens; the design decisions and the home page are my own (I wrote its CSS first and later typed its Tailwind classes myself), and Claude moved the other pages to the same class lists.

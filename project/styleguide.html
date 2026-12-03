@@ -1,191 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scheme-light-dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Style guide · Edgars Zeltmanis</title>
   <meta name="description" content="The design system of Edgars Zeltmanis' personal site: colour tokens with contrast, type scale, spacing, components and breakpoints.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- the real site stylesheet: every token and component below comes from it -->
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    /* Helpers for this page only (swatches, spacing bars, forced states) */
-    .swatches {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-      gap: var(--space-3);
-      padding: 0;
-      list-style: none;
-    }
-    .swatch {
-      overflow: hidden;
-      background: var(--color-surface);
-      border: var(--border-thin) solid var(--color-field-border);
-      border-radius: var(--radius-field);
-    }
-    .swatch div { height: 4rem; }
-    .swatch p { margin: 0; padding: var(--space-2) var(--space-3); }
-    .spaces div {
-      height: 1rem;
-      margin-block: var(--space-2) 0;
-      background: var(--color-brand);
-    }
-    .spaces p { margin: 0; color: var(--color-text-muted); }
-    .states {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-3);
-    }
-    /* static copies of hover and focus, so both states are visible without a mouse or Tab */
-    .states .is-hover { background: var(--color-brand-hover); }
-    .states .is-focus { outline: var(--focus-ring) solid var(--color-brand); outline-offset: var(--focus-ring); }
-    input.field-hover { border-color: var(--color-text); }
-    /* the card-grid rule for lists in main sections would split the pills into two columns */
-    .nav-demo { display: flex; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td {
-      padding: var(--space-2);
-      text-align: left;
-      border-bottom: var(--border-thin) solid var(--color-line);
-    }
-    .table-wrap { overflow-x: auto; }
-  </style>
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+<body class="grid min-h-screen grid-rows-[auto_1fr_auto] bg-(image:--gradient-page) bg-fixed font-sans text-body leading-body text-text [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-brand">
+  <a class="absolute -top-full left-4 rounded-pill bg-brand px-4 py-2 text-on-brand focus:top-4" href="#main">Skip to main content</a>
 
-  <header>
-    <p><a href="index.html">Edgars Zeltmanis</a></p>
+  <header class="mx-auto flex w-full max-w-[70rem] flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <p class="font-semibold"><a href="index.html">Edgars Zeltmanis</a></p>
     <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="studies.html">Studies</a></li>
-        <li><a href="ai-project.html">AI Project</a></li>
-        <li><a href="contact.html">Contact</a></li>
+      <ul class="flex flex-wrap gap-2">
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="index.html">Home</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="studies.html">Studies</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="ai-project.html">AI Project</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main">
-    <h1>Style guide: Mist</h1>
-    <p>For recruiters, lecturers and classmates who want to know what I study and build: the site should feel calm, light and modern, like morning mist, with frosted-glass cards and one colourful highlight.</p>
-    <p>All values live once in <code>:root</code> of <a href="styles.css"><code>styles.css</code></a>. This page links the same file, so what you see here is what the site uses.</p>
+  <main id="main" class="mx-auto w-full max-w-[70rem] min-w-0 px-4 [&_code]:text-[0.8125em]">
+    <h1 class="my-[0.67em] text-h1 leading-heading font-medium tracking-[-0.02em]">Style guide: Mist</h1>
+    <p class="my-4 max-w-[65ch]">For recruiters, lecturers and classmates who want to know what I study and build: the site should feel calm, light and modern, like morning mist, with frosted-glass cards and one colourful highlight.</p>
+    <p class="my-4 max-w-[65ch]">All values live once in <code>@theme</code> of <a class="underline underline-offset-[0.2em] hover:text-text-muted" href="src/input.css"><code>src/input.css</code></a>. Tailwind CSS v4 turns each token into utility classes (<code>--color-brand</code> becomes <code>bg-brand</code>, <code>text-brand</code>, <code>border-brand</code>), and this page uses the same built stylesheet as the site, so what you see here is what the site uses.</p>
 
     <section aria-labelledby="colours">
-      <h2 id="colours">Colours</h2>
-      <p>Tokens are named by role, not by colour. Contrast measured with the WCAG formula (checked in the DevTools colour picker): text needs 4.5 : 1, large text and UI parts 3 : 1. Values below are for light mode; the dark values are under <a href="#dark">Dark mode</a>.</p>
-      <ul class="swatches">
-        <li class="swatch"><div style="background: var(--color-text)"></div>
-          <p><code>--color-text</code><br>#111215 · body text<br>16.5 : 1 on bg, 18.2 : 1 on surface</p></li>
-        <li class="swatch"><div style="background: var(--color-bg)"></div>
-          <p><code>--color-bg</code><br>#eef1f3 · page background (with <code>--gradient-page</code>)</p></li>
-        <li class="swatch"><div style="background: var(--color-surface)"></div>
-          <p><code>--color-surface</code><br>white 75 % · glass cards, fields (≈ #fbfcfc on bg)</p></li>
-        <li class="swatch"><div style="background: var(--color-brand)"></div>
-          <p><code>--color-brand</code><br>#111215 · pills, button, focus ring<br>with <code>--color-on-brand</code> (#ffffff): 18.7 : 1</p></li>
-        <li class="swatch"><div style="background: var(--color-brand-hover)"></div>
-          <p><code>--color-brand-hover</code><br>#33363c · button hover<br>with on-brand: 12.1 : 1</p></li>
-        <li class="swatch"><div style="background: var(--gradient-shimmer)"></div>
-          <p><code>--gradient-shimmer</code> (accent)<br>pink → peach → lavender · highlight card<br>text on it: at least 10.3 : 1</p></li>
-        <li class="swatch"><div style="background: var(--color-text-muted)"></div>
-          <p><code>--color-text-muted</code><br>#5d646e · dates, captions, footer<br>5.3 : 1 on bg, 5.8 : 1 on surface</p></li>
-        <li class="swatch"><div style="background: var(--color-field-border)"></div>
-          <p><code>--color-field-border</code><br>#7b828c · form field edges<br>3.4 : 1 on bg (UI part, needs 3 : 1)</p></li>
-        <li class="swatch"><div style="background: var(--color-line)"></div>
-          <p><code>--color-line</code><br>#dde3e8 · decorative lines only<br>1.1 : 1, never for text or controls</p></li>
+      <h2 class="my-[0.83em] text-h2 leading-heading font-medium tracking-[-0.02em]" id="colours">Colours</h2>
+      <p class="my-4 max-w-[65ch]">Tokens are named by role, not by colour. Contrast measured with the WCAG formula (checked in the DevTools colour picker): text needs 4.5 : 1, large text and UI parts 3 : 1. Values below are for light mode; the dark values are under <a class="underline underline-offset-[0.2em] hover:text-text-muted" href="#dark">Dark mode</a>.</p>
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-4">
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-text"></div>
+          <p class="px-4 py-2"><code>--color-text</code><br>#111215 · body text<br>16.5 : 1 on bg, 18.2 : 1 on surface</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-bg"></div>
+          <p class="px-4 py-2"><code>--color-bg</code><br>#eef1f3 · page background (with <code>--gradient-page</code>)</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-surface"></div>
+          <p class="px-4 py-2"><code>--color-surface</code><br>white 75 % · glass cards, fields (≈ #fbfcfc on bg)</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-brand"></div>
+          <p class="px-4 py-2"><code>--color-brand</code><br>#111215 · pills, button, focus ring<br>with <code>--color-on-brand</code> (#ffffff): 18.7 : 1</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-brand-hover"></div>
+          <p class="px-4 py-2"><code>--color-brand-hover</code><br>#33363c · button hover<br>with on-brand: 12.1 : 1</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-(image:--gradient-shimmer)"></div>
+          <p class="px-4 py-2"><code>--gradient-shimmer</code> (accent)<br>pink → peach → lavender · highlight card<br>text on it: at least 10.3 : 1</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-text-muted"></div>
+          <p class="px-4 py-2"><code>--color-text-muted</code><br>#5d646e · dates, captions, footer<br>5.3 : 1 on bg, 5.8 : 1 on surface</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-field-border"></div>
+          <p class="px-4 py-2"><code>--color-field-border</code><br>#7b828c · form field edges<br>3.4 : 1 on bg (UI part, needs 3 : 1)</p></li>
+        <li class="overflow-hidden rounded-field border border-field-border bg-surface"><div class="h-16 bg-line"></div>
+          <p class="px-4 py-2"><code>--color-line</code><br>#dde3e8 · decorative lines only<br>1.1 : 1, never for text or controls</p></li>
       </ul>
-      <p>Muted text is too light on the shimmer gradient (only 3.3 : 1 on lavender), so inside the highlight card dates use <code>--color-text</code>.</p>
+      <p class="my-4 max-w-[65ch]">Muted text is too light on the shimmer gradient (only 3.3 : 1 on lavender), so inside the highlight card dates use <code>--color-text</code>.</p>
     </section>
 
     <section aria-labelledby="type">
-      <h2 id="type">Typography</h2>
-      <p>Font: <code>system-ui</code> (San Francisco on Mac, Segoe UI on Windows). No font file to download and no request to a third party, so the page is fast and private, and every system shows a font made for its screen.</p>
-      <p style="font-size: var(--font-size-h1)">Heading 1 · <code>--font-size-h1</code></p>
-      <p>clamp(2.25rem, 1.5rem + 4vw, 3.5rem): fluid between phone and desktop</p>
-      <p style="font-size: var(--font-size-h2)">Heading 2 · <code>--font-size-h2</code></p>
-      <p>clamp(1.5rem, 1.2rem + 1.5vw, 2rem)</p>
-      <p style="font-size: var(--font-size-h3)">Heading 3 · <code>--font-size-h3</code></p>
-      <p>1.25rem</p>
-      <p>Body text · <code>--font-size-body</code> 1rem, line height 1.6, at most 65ch per line. <a href="#type">A link</a> is underlined in the text colour and turns muted on hover.</p>
+      <h2 class="my-[0.83em] text-h2 leading-heading font-medium tracking-[-0.02em]" id="type">Typography</h2>
+      <p class="my-4 max-w-[65ch]">Font: <code>system-ui</code> (San Francisco on Mac, Segoe UI on Windows). No font file to download and no request to a third party, so the page is fast and private, and every system shows a font made for its screen.</p>
+      <p class="my-4 max-w-[65ch] text-h1 leading-heading">Heading 1 · <code>--text-h1</code> · class <code>text-h1</code></p>
+      <p class="my-4 max-w-[65ch]">clamp(2.25rem, 1.5rem + 4vw, 3.5rem): fluid between phone and desktop</p>
+      <p class="my-4 max-w-[65ch] text-h2 leading-heading">Heading 2 · <code>--text-h2</code> · class <code>text-h2</code></p>
+      <p class="my-4 max-w-[65ch]">clamp(1.5rem, 1.2rem + 1.5vw, 2rem)</p>
+      <p class="my-4 max-w-[65ch] text-h3 leading-heading">Heading 3 · <code>--text-h3</code> · class <code>text-h3</code></p>
+      <p class="my-4 max-w-[65ch]">1.25rem</p>
+      <p class="my-4 max-w-[65ch]">Body text · <code>--text-body</code> 1rem, line height 1.6, at most 65ch per line. <a class="underline underline-offset-[0.2em] hover:text-text-muted" href="#type">A link</a> is underlined in the text colour and turns muted on hover.</p>
     </section>
 
     <section aria-labelledby="space">
-      <h2 id="space">Spacing</h2>
-      <p>Only these values are used for margins, paddings and gaps.</p>
-      <div class="spaces">
-        <div style="width: var(--space-1)"></div><p><code>--space-1</code> 0.25rem</p>
-        <div style="width: var(--space-2)"></div><p><code>--space-2</code> 0.5rem</p>
-        <div style="width: var(--space-3)"></div><p><code>--space-3</code> 1rem</p>
-        <div style="width: var(--space-4)"></div><p><code>--space-4</code> 1.5rem</p>
-        <div style="width: var(--space-5)"></div><p><code>--space-5</code> 2rem</p>
-        <div style="width: var(--space-6)"></div><p><code>--space-6</code> 3rem</p>
+      <h2 class="my-[0.83em] text-h2 leading-heading font-medium tracking-[-0.02em]" id="space">Spacing</h2>
+      <p class="my-4 max-w-[65ch]">Only these values are used for margins, paddings and gaps. Tailwind has one base step, <code>--spacing</code> = 0.25rem; the number in a class is a multiple of it, so <code>p-4</code> = 1rem.</p>
+      <div>
+        <div class="mt-2 h-4 w-1 bg-brand"></div><p class="text-text-muted">step <code>1</code> (<code>p-1</code>, <code>gap-1</code>) · 0.25rem</p>
+        <div class="mt-2 h-4 w-2 bg-brand"></div><p class="text-text-muted">step <code>2</code> (<code>p-2</code>, <code>gap-2</code>) · 0.5rem</p>
+        <div class="mt-2 h-4 w-4 bg-brand"></div><p class="text-text-muted">step <code>4</code> (<code>p-4</code>, <code>gap-4</code>) · 1rem</p>
+        <div class="mt-2 h-4 w-6 bg-brand"></div><p class="text-text-muted">step <code>6</code> (<code>p-6</code>, <code>gap-6</code>) · 1.5rem</p>
+        <div class="mt-2 h-4 w-8 bg-brand"></div><p class="text-text-muted">step <code>8</code> (<code>p-8</code>, <code>gap-8</code>) · 2rem</p>
+        <div class="mt-2 h-4 w-12 bg-brand"></div><p class="text-text-muted">step <code>12</code> (<code>p-12</code>, <code>gap-12</code>) · 3rem</p>
       </div>
-      <p>Other sizes: radius pill 999px, card 1.5rem, field 0.75rem; border 1px; focus ring 3px; glass blur 12px; touch target at least 24px (WCAG 2.5.8).</p>
+      <p class="my-4 max-w-[65ch]">Other sizes: radius pill 999px, card 1.5rem, field 0.75rem; border 1px; focus ring 3px; glass blur 12px; touch target at least 24px (WCAG 2.5.8).</p>
     </section>
 
     <section aria-labelledby="components">
-      <h2 id="components">Components</h2>
+      <h2 class="my-[0.83em] text-h2 leading-heading font-medium tracking-[-0.02em]" id="components">Components</h2>
 
-      <h3>Button</h3>
-      <p>Black pill. The first button is live: hover it, or press <kbd>Tab</kbd> to see the focus ring. The others show each state fixed.</p>
-      <div class="states">
-        <button type="button">Default</button>
-        <button type="button" class="is-hover" tabindex="-1">Hover</button>
-        <button type="button" class="is-focus" tabindex="-1">Focus</button>
-        <button type="button" disabled>Disabled</button>
+      <h3 class="my-[1em] text-h3 leading-heading font-medium tracking-[-0.02em]">Button</h3>
+      <p class="my-4 max-w-[65ch]">Black pill. In Tailwind a component is its class list: <code>rounded-pill bg-brand px-6 py-2 font-semibold text-on-brand hover:bg-brand-hover</code>. The first button is live: hover it, or press <kbd>Tab</kbd> to see the focus ring. The others show each state fixed.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <button class="cursor-pointer rounded-pill px-6 py-2 font-semibold text-on-brand bg-brand hover:bg-brand-hover" type="button">Default</button>
+        <button class="cursor-pointer rounded-pill px-6 py-2 font-semibold text-on-brand bg-brand-hover" type="button" tabindex="-1">Hover</button>
+        <button class="cursor-pointer rounded-pill px-6 py-2 font-semibold text-on-brand bg-brand outline-3 outline-offset-3 outline-brand" type="button" tabindex="-1">Focus</button>
+        <button class="rounded-pill px-6 py-2 font-semibold disabled:cursor-not-allowed disabled:bg-line disabled:text-text-muted" type="button" disabled>Disabled</button>
       </div>
-      <p>In dark mode the pill turns light and everything below inverts with it. Hover: lighter black. Focus: 3px black outline with a gap (<code>:focus-visible</code>, only for keyboard). Disabled: grey with muted text (4.6 : 1) and a not-allowed cursor.</p>
+      <p class="my-4 max-w-[65ch]">In dark mode the pill turns light and everything below inverts with it. Hover: lighter black. Focus: 3px black outline with a gap (<code>:focus-visible</code>, only for keyboard; set once on <code>body</code> for every element). Disabled: grey with muted text (4.6 : 1) and a not-allowed cursor.</p>
 
-      <h3>Card</h3>
-      <article>
-        <h4>Glass card</h4>
-        <p><time datetime="2026-11">November 2026</time></p>
-        <p>White 75 % surface, white edge, soft shadow and a blur of the background. Used for news and the picture.</p>
+      <h3 class="my-[1em] text-h3 leading-heading font-medium tracking-[-0.02em]">Card</h3>
+      <article class="rounded-card border border-glass-edge p-6 shadow-(--shadow-card) backdrop-blur-glass bg-surface">
+        <h4 class="mb-4 font-bold">Glass card</h4>
+        <p class="my-4 max-w-[65ch]"><time class="text-text-muted" datetime="2026-11">November 2026</time></p>
+        <p class="my-4 max-w-[65ch]">White 75 % surface, white edge, soft shadow and a blur of the background. Used for news and the picture.</p>
       </article>
-      <ul>
+      <ul class="mt-6 grid gap-6 sm:grid-cols-2">
         <li>
-          <article>
-            <h4>Highlight card</h4>
-            <p><time datetime="2026-11">November 2026</time></p>
-            <p>The same card with the shimmer gradient: only once per page, for the newest item.</p>
+          <article class="rounded-card border border-glass-edge p-6 shadow-(--shadow-card) backdrop-blur-glass bg-(image:--gradient-shimmer)">
+            <h4 class="mb-4 font-bold">Highlight card</h4>
+            <p class="my-4 max-w-[65ch]"><time datetime="2026-11">November 2026</time></p>
+            <p class="my-4 max-w-[65ch]">The same card with the shimmer gradient: only once per page, for the newest item.</p>
           </article>
         </li>
       </ul>
 
-      <h3>Navigation pill</h3>
+      <h3 class="my-[1em] text-h3 leading-heading font-medium tracking-[-0.02em]">Navigation pill</h3>
       <nav aria-label="Navigation example">
-        <ul class="nav-demo">
-          <li><a href="#components" aria-current="page">Current page</a></li>
-          <li><a href="#components">Other page</a></li>
+        <ul class="flex flex-wrap gap-2">
+          <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="#components" aria-current="page">Current page</a></li>
+          <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="#components">Other page</a></li>
         </ul>
       </nav>
-      <p>The current page (<code>aria-current="page"</code>) is a black pill, so it is shown by shape and colour, and screen readers announce it.</p>
+      <p class="my-4 max-w-[65ch]">The current page (<code>aria-current="page"</code>) is a black pill (classes <code>aria-[current=page]:bg-brand aria-[current=page]:text-on-brand</code>), so it is shown by shape and colour, and screen readers announce it.</p>
 
-      <h3>Form field</h3>
-      <form action="#" onsubmit="return false">
-        <p>
+      <h3 class="my-[1em] text-h3 leading-heading font-medium tracking-[-0.02em]">Form field</h3>
+      <form class="grid max-w-[40rem] gap-6" action="#" onsubmit="return false">
+        <p class="grid gap-1">
           <label for="sg-name">Name (default)</label>
-          <input id="sg-name" type="text" autocomplete="off">
+          <input class="rounded-field border bg-surface px-4 py-2 text-text border-field-border hover:border-text" id="sg-name" type="text" autocomplete="off">
         </p>
-        <p>
+        <p class="grid gap-1">
           <label for="sg-hover">Name (hover)</label>
-          <input id="sg-hover" type="text" class="field-hover" autocomplete="off">
+          <input class="rounded-field border bg-surface px-4 py-2 text-text border-text" id="sg-hover" type="text" autocomplete="off">
         </p>
-        <fieldset>
-          <legend>Radio buttons</legend>
-          <p><input id="sg-r1" type="radio" name="sg-r" checked><label for="sg-r1">Selected</label></p>
-          <p><input id="sg-r2" type="radio" name="sg-r"><label for="sg-r2">Not selected</label></p>
+        <fieldset class="rounded-card border border-field-border px-6 py-4">
+          <legend class="px-2">Radio buttons</legend>
+          <p class="flex items-center gap-2"><input class="size-5 accent-brand" id="sg-r1" type="radio" name="sg-r" checked><label for="sg-r1">Selected</label></p>
+          <p class="flex items-center gap-2"><input class="size-5 accent-brand" id="sg-r2" type="radio" name="sg-r"><label for="sg-r2">Not selected</label></p>
         </fieldset>
       </form>
-      <p>Label above the field, field edge 3.4 : 1 (WCAG 1.4.11), darker edge on hover, same focus ring as the button, radios in the brand colour.</p>
+      <p class="my-4 max-w-[65ch]">Label above the field, field edge 3.4 : 1 (WCAG 1.4.11), darker edge on hover, same focus ring as the button, radios in the brand colour.</p>
     </section>
 
     <section aria-labelledby="dark">
-      <h2 id="dark">Dark mode</h2>
-      <p>Follows the system setting (<code>prefers-color-scheme: dark</code>). Only the colour tokens change, so every component switches by itself. Misty night blue instead of pure black, light pills instead of black ones, and a darker shimmer so light text stays readable. Switch your system to dark (or DevTools → Rendering → Emulate prefers-color-scheme) to see this page in dark mode.</p>
-      <div class="table-wrap">
-        <table>
+      <h2 class="my-[0.83em] text-h2 leading-heading font-medium tracking-[-0.02em]" id="dark">Dark mode</h2>
+      <p class="my-4 max-w-[65ch]">Follows the system setting (<code>prefers-color-scheme: dark</code>). Only the colour tokens change (one <code>@media</code> block in <code>src/input.css</code> overrides the variables), so every component switches by itself and the pages need no <code>dark:</code> classes. Misty night blue instead of pure black, light pills instead of black ones, and a darker shimmer so light text stays readable. Switch your system to dark (or DevTools → Rendering → Emulate prefers-color-scheme) to see this page in dark mode.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse [&_:is(th,td)]:border-b [&_:is(th,td)]:border-line [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-left">
           <thead>
             <tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Pair</th><th scope="col">Light ratio</th><th scope="col">Dark ratio</th></tr>
           </thead>
@@ -201,29 +157,29 @@
           </tbody>
         </table>
       </div>
-      <p>The focus ring uses <code>--color-brand</code>, so it turns light in dark mode and stays visible in both. <code>color-scheme: light dark</code> makes the browser's own form controls and scrollbars follow too.</p>
+      <p class="my-4 max-w-[65ch]">The focus ring uses <code>--color-brand</code>, so it turns light in dark mode and stays visible in both. <code>color-scheme: light dark</code> makes the browser's own form controls and scrollbars follow too.</p>
     </section>
 
     <section aria-labelledby="breakpoints">
-      <h2 id="breakpoints">Breakpoints</h2>
-      <p>Mobile first: one column by default, then two layout changes. In <code>rem</code>, so they move with the user's font size and still work at 400 % zoom. Written directly in the media queries, because custom properties don't work in media query conditions.</p>
-      <div class="table-wrap">
-        <table>
+      <h2 class="my-[0.83em] text-h2 leading-heading font-medium tracking-[-0.02em]" id="breakpoints">Breakpoints</h2>
+      <p class="my-4 max-w-[65ch]">Mobile first: one column by default, then two layout changes. In <code>rem</code>, so they move with the user's font size and still work at 400 % zoom. They are Tailwind's default breakpoints, used as class prefixes: <code>sm:</code> from 40rem and <code>lg:</code> from 64rem.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse [&_:is(th,td)]:border-b [&_:is(th,td)]:border-line [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-left">
           <thead>
             <tr><th scope="col">From</th><th scope="col">Change</th><th scope="col">Why there</th></tr>
           </thead>
           <tbody>
             <tr><td>0</td><td>one column, nav wraps under the name</td><td>works from 320px</td></tr>
-            <tr><td>40rem (640px)</td><td>news cards side by side</td><td>from here a card is wide enough for its text in two columns</td></tr>
-            <tr><td>64rem (1024px)</td><td>text left, picture right (<code>main:has(&gt; figure)</code>)</td><td>room for the text plus a 20rem picture column</td></tr>
+            <tr><td>40rem (640px)</td><td>news cards side by side (<code>sm:grid-cols-2</code>)</td><td>from here a card is wide enough for its text in two columns</td></tr>
+            <tr><td>64rem (1024px)</td><td>text left, picture right (<code>lg:grid lg:grid-cols-[1fr_20rem]</code> on <code>main</code>)</td><td>room for the text plus a 20rem picture column</td></tr>
           </tbody>
         </table>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p><small>© 2026 Edgars Zeltmanis · <a href="index.html">Back to the home page</a></small></p>
+  <footer class="mx-auto w-full max-w-[70rem] border-t border-line px-4 py-8 text-text-muted">
+    <p class="my-4 max-w-[65ch]"><small>© 2026 Edgars Zeltmanis · <a class="text-text underline underline-offset-[0.2em] hover:text-text-muted" href="index.html">Back to the home page</a></small></p>
   </footer>
 </body>
 </html>
