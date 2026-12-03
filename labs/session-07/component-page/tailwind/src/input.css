@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-text: #111215;
+  --color-text-muted: #5d646e;
+  --color-bg: #eef1f3;
+  --color-surface: #fafbfc;
+  --color-brand: #111215;
+  --color-brand-hover: #33363c;
+  --color-on-brand: #ffffff;
+  --color-accent: #2b5876;
+  --color-focus: #111215;
+  --color-error: #b3261e;
+  --color-warning: #7a4b00;
+  --color-border: #7b828c;
+  --color-line: #dde3e8;
+
+  --shadow-card: 0 0.75rem 2rem rgb(30 40 50 / 0.08);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-h3: 1.25rem;
+  --text-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 4vw, 3.5rem);
+  --leading-body: 1.6;
+  --leading-heading: 1.2;
+  --font-weight-heading: 500;
+  --font-weight-strong: 600;
+
+  --spacing: 0.25rem;
+
+  --radius-pill: 999px;
+  --radius-card: 1.5rem;
+  --radius-field: 0.75rem;
+
+  --border-width: 1px;
+  --border-width-error: 2px;
+  --border-width-notice: 4px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --target-min-height: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #e6eaee;
+    --color-text-muted: #a2abb6;
+    --color-bg: #15191e;
+    --color-surface: #222830;
+    --color-brand: #e6eaee;
+    --color-brand-hover: #c3cbd3;
+    --color-on-brand: #15191e;
+    --color-accent: #9cc7e4;
+    --color-focus: #e6eaee;
+    --color-error: #ffb4ab;
+    --color-warning: #f2c66d;
+    --color-border: #77818c;
+    --color-line: #2b3239;
+
+    --shadow-card: 0 0.75rem 2rem rgb(0 0 0 / 0.4);
+  }
+}

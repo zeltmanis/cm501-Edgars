@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work with me · Edgars Zeltmanis</title>
+  <meta name="description" content="Work with Edgars Zeltmanis, a software engineering student at MUDT in Munich, on AI, research and software projects.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <a href="../../../../project/index.html">Edgars Zeltmanis</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../../../../project/index.html">Home</a></li>
+        <li><a href="../../../../project/studies.html">Studies</a></li>
+        <li><a href="../../../../project/ai-project.html">AI Project</a></li>
+        <li><a href="../../../../project/contact.html">Contact</a></li>
+        <li><a href="#main" aria-current="page">Work with me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Let's build something with AI</h1>
+    <p>I'm Edgars, a software engineering student at MUDT in Munich. I build Aura, a self-hosted AI assistant, and I like projects where AI, research and software meet.</p>
+    <p>
+      <a class="button" href="#message-heading">Write me a message</a>
+      <a class="button button-secondary" href="#projects-heading">See my projects</a>
+    </p>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">What I'm working on</h2>
+      <ul>
+        <li>
+          <article>
+            <h3>Aura</h3>
+            <p><time datetime="2026-11">November 2026</time></p>
+            <p>My self-hosted AI assistant has been running for more than three months on my own hardware.</p>
+            <footer>
+              <span>AI</span>
+              <a class="button" href="https://zeltmanis.com">Read more<span class="visually-hidden"> about Aura</span></a>
+            </footer>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>Robotics with pib</h3>
+            <p><time datetime="2026-10">October 2026</time></p>
+            <p>In a team we program movement routines for the humanoid robot pib.</p>
+            <footer>
+              <span>Robotics</span>
+              <a class="button" href="../../../../project/studies.html">Read more<span class="visually-hidden"> about robotics with pib</span></a>
+            </footer>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>Third semester at MUDT</h3>
+            <p><time datetime="2026-10">October 2026</time></p>
+            <p>Software engineering, frontend development and software security this winter.</p>
+            <footer>
+              <span>Studies</span>
+              <a class="button" href="../../../../project/studies.html">Read more<span class="visually-hidden"> about my studies</span></a>
+            </footer>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>This website</h3>
+            <p><time datetime="2026-12">December 2026</time></p>
+            <p>Built by hand with semantic HTML and CSS. A case study follows.</p>
+            <footer>
+              <span>Frontend</span>
+              <button type="button" disabled>Coming soon</button>
+            </footer>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="modules-heading">
+      <h2 id="modules-heading">My modules this semester</h2>
+      <div role="region" tabindex="0" aria-labelledby="modules-caption">
+        <table>
+          <caption id="modules-caption">Modules in winter semester 2026/27</caption>
+          <thead>
+            <tr>
+              <th scope="col">Module</th>
+              <th scope="col">Code</th>
+              <th scope="col">What I build</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Frontend Web Development</th>
+              <td>SE-501</td>
+              <td>this website</td>
+            </tr>
+            <tr>
+              <th scope="row">Software Vulnerabilities</th>
+              <td>CS-303</td>
+              <td>a security assessment of a Python web app</td>
+            </tr>
+            <tr>
+              <th scope="row">Introduction to Digital Industrial Engineering</th>
+              <td>DI-301</td>
+              <td>routines for the robot pib</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="notices-heading">
+      <h2 id="notices-heading">Good to know</h2>
+      <div class="notices">
+        <p role="note"><strong>Info:</strong> I usually answer within two working days.</p>
+        <p role="note" class="warning"><strong>Warning:</strong> Replies are slower during exam weeks in February.</p>
+      </div>
+    </section>
+
+    <div>
+      <section aria-labelledby="message-heading">
+        <h2 id="message-heading">Write me a message</h2>
+        <form action="#" method="post" novalidate>
+          <label for="name">Name (required)</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+
+          <label for="email">E-mail (required)</label>
+          <p id="email-hint">I only use it to answer you.</p>
+          <input type="email" id="email" name="email" autocomplete="email" required value="edgars@" aria-invalid="true" aria-describedby="email-hint email-error">
+          <p id="email-error"><span aria-hidden="true">⚠</span> Error: Enter your e-mail address in the format name@example.com</p>
+
+          <label for="message">Message (optional)</label>
+          <textarea id="message" name="message"></textarea>
+
+          <button type="submit">Send message</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Questions and answers</h2>
+        <details>
+          <summary>What is Aura?</summary>
+          <p>A self-hosted AI assistant that runs on my own hardware. Details are on <a href="https://zeltmanis.com">zeltmanis.com</a>.</p>
+        </details>
+        <details>
+          <summary>Are you open to collaboration?</summary>
+          <p>Yes: AI, research and software projects.</p>
+        </details>
+        <details>
+          <summary>Where do you study?</summary>
+          <p>Software Engineering at MUDT in Munich, in my third semester.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <section>
+      <h2>Contact</h2>
+      <address>
+        Edgars Zeltmanis<br>
+        Munich, Germany<br>
+        <a href="mailto:edgars@zeltmanis.com">edgars@zeltmanis.com</a>
+      </address>
+    </section>
+    <section>
+      <h2>Availability</h2>
+      <dl>
+        <dt>Monday to Friday</dt>
+        <dd>replies within two working days</dd>
+        <dt>Weekend</dt>
+        <dd>no replies</dd>
+      </dl>
+    </section>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../../../../project/index.html">Home</a></li>
+        <li><a href="https://zeltmanis.com">zeltmanis.com</a></li>
+        <li><a href="https://starit.lv">starit.lv</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>
