@@ -239,8 +239,15 @@
   .table {
     display: table;
   }
+  .size-5 {
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+  }
   .min-h-6 {
     min-height: calc(var(--spacing) * 6);
+  }
+  .min-h-32 {
+    min-height: calc(var(--spacing) * 32);
   }
   .min-h-screen {
     min-height: 100vh;
@@ -251,6 +258,9 @@
   .max-w-\[24rem\] {
     max-width: 24rem;
   }
+  .max-w-\[40rem\] {
+    max-width: 40rem;
+  }
   .max-w-\[65ch\] {
     max-width: 65ch;
   }
@@ -259,6 +269,12 @@
   }
   .border-collapse {
     border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize-y {
+    resize: vertical;
   }
   .grid-rows-\[auto_1fr_auto\] {
     grid-template-rows: auto 1fr auto;
@@ -272,6 +288,9 @@
   .justify-between {
     justify-content: space-between;
   }
+  .gap-1 {
+    gap: var(--spacing);
+  }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
   }
@@ -281,8 +300,14 @@
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
+  .justify-self-start {
+    justify-self: flex-start;
+  }
   .rounded-card {
     border-radius: var(--radius-card);
+  }
+  .rounded-field {
+    border-radius: var(--radius-field);
   }
   .rounded-pill {
     border-radius: var(--radius-pill);
@@ -294,6 +319,9 @@
   .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
+  }
+  .border-field-border {
+    border-color: var(--color-field-border);
   }
   .border-glass-edge {
     border-color: var(--color-glass-edge);
@@ -319,8 +347,14 @@
   .p-6 {
     padding: calc(var(--spacing) * 6);
   }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
   }
   .py-1 {
     padding-block: var(--spacing);
@@ -384,6 +418,9 @@
   .underline-offset-\[0\.2em\] {
     text-underline-offset: 0.2em;
   }
+  .accent-brand {
+    accent-color: var(--color-brand);
+  }
   .scheme-light-dark {
     color-scheme: light dark;
   }
@@ -413,6 +450,12 @@
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
   @media (hover: hover) {
+    .hover\:border-text:hover {
+      border-color: var(--color-text);
+    }
+    .hover\:bg-brand-hover:hover {
+      background-color: var(--color-brand-hover);
+    }
     .hover\:text-text-muted:hover {
       color: var(--color-text-muted);
     }

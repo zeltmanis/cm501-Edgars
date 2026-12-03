@@ -1,59 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scheme-light-dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact · Edgars Zeltmanis</title>
   <meta name="description" content="How to reach Edgars Zeltmanis: contact form, CV and links.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+<body class="grid min-h-screen grid-rows-[auto_1fr_auto] bg-(image:--gradient-page) bg-fixed font-sans text-body leading-body text-text [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-brand">
+  <a class="absolute -top-full left-4 rounded-pill bg-brand px-4 py-2 text-on-brand focus:top-4" href="#main">Skip to main content</a>
 
-  <header>
-    <p><a href="index.html">Edgars Zeltmanis</a></p>
+  <header class="mx-auto flex w-full max-w-[70rem] flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <p class="font-semibold"><a href="index.html">Edgars Zeltmanis</a></p>
     <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="studies.html">Studies</a></li>
-        <li><a href="ai-project.html">AI Project</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      <ul class="flex flex-wrap gap-2">
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="index.html">Home</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="studies.html">Studies</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="ai-project.html">AI Project</a></li>
+        <li><a class="inline-block min-h-6 rounded-pill px-4 py-1 hover:text-text-muted aria-[current=page]:bg-brand aria-[current=page]:text-on-brand" href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main">
-    <h1>Contact</h1>
-    <p>Want to work together on AI or research, or have a question about my projects? Write me a message, or find me on <a href="https://zeltmanis.com">zeltmanis.com</a> and <a href="https://starit.lv">starit.lv</a>.</p>
-    <p><a href="files/Edgars_Zeltmanis_CV.pdf" download>Download my CV (PDF, 106 KB)</a></p>
+  <main id="main" class="mx-auto w-full max-w-[70rem] px-4">
+    <h1 class="my-[0.67em] text-h1 leading-heading font-medium tracking-[-0.02em]">Contact</h1>
+    <p class="my-4 max-w-[65ch]">Want to work together on AI or research, or have a question about my projects? Write me a message, or find me on <a class="underline underline-offset-[0.2em] hover:text-text-muted" href="https://zeltmanis.com">zeltmanis.com</a> and <a class="underline underline-offset-[0.2em] hover:text-text-muted" href="https://starit.lv">starit.lv</a>.</p>
+    <p class="my-4 max-w-[65ch]"><a class="underline underline-offset-[0.2em] hover:text-text-muted" href="files/Edgars_Zeltmanis_CV.pdf" download>Download my CV (PDF, 106 KB)</a></p>
 
-    <form action="#" method="post">
-      <p>
+    <form class="grid max-w-[40rem] gap-6" action="#" method="post">
+      <p class="grid gap-1">
         <label for="name">Name (required)</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <input class="rounded-field border border-field-border bg-surface px-4 py-2 text-text hover:border-text" id="name" name="name" type="text" autocomplete="name" required>
       </p>
-      <p>
+      <p class="grid gap-1">
         <label for="email">E-mail (required)</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
+        <input class="rounded-field border border-field-border bg-surface px-4 py-2 text-text hover:border-text" id="email" name="email" type="email" autocomplete="email" required>
       </p>
-      <fieldset>
-        <legend>What is it about?</legend>
-        <p><input type="radio" id="topic-collab" name="topic" value="collaboration"> <label for="topic-collab">Collaboration</label></p>
-        <p><input type="radio" id="topic-studies" name="topic" value="studies"> <label for="topic-studies">Studies</label></p>
-        <p><input type="radio" id="topic-other" name="topic" value="other"> <label for="topic-other">Something else</label></p>
+      <fieldset class="rounded-card border border-field-border px-6 py-4">
+        <legend class="px-2">What is it about?</legend>
+        <p class="flex items-center gap-2"><input class="size-5 accent-brand" type="radio" id="topic-collab" name="topic" value="collaboration"> <label for="topic-collab">Collaboration</label></p>
+        <p class="flex items-center gap-2"><input class="size-5 accent-brand" type="radio" id="topic-studies" name="topic" value="studies"> <label for="topic-studies">Studies</label></p>
+        <p class="flex items-center gap-2"><input class="size-5 accent-brand" type="radio" id="topic-other" name="topic" value="other"> <label for="topic-other">Something else</label></p>
       </fieldset>
-      <p>
+      <p class="grid gap-1">
         <label for="message">Message (required)</label>
-        <textarea id="message" name="message" required></textarea>
+        <textarea class="rounded-field border border-field-border bg-surface px-4 py-2 text-text hover:border-text min-h-32 resize-y" id="message" name="message" required></textarea>
       </p>
-      <button type="submit">Send message</button>
+      <button class="cursor-pointer justify-self-start rounded-pill bg-brand px-6 py-2 font-semibold text-on-brand hover:bg-brand-hover" type="submit">Send message</button>
     </form>
   </main>
 
-  <footer>
+  <footer class="mx-auto w-full max-w-[70rem] border-t border-line px-4 py-8 text-text-muted">
     <address>
-      Edgars Zeltmanis · Munich, Germany · <a href="mailto:edgars@zeltmanis.com">edgars@zeltmanis.com</a>
+      Edgars Zeltmanis · Munich, Germany · <a class="text-text underline underline-offset-[0.2em] hover:text-text-muted" href="mailto:edgars@zeltmanis.com">edgars@zeltmanis.com</a>
     </address>
   </footer>
 </body>
