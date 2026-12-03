@@ -1,6 +1,6 @@
 # Spec · Component page
 
-**Pair:** Edgars Zeltmanis (alone, no pair) **Topic:** own project: personal site, new page "Work with me" · **Version:** 2 (changes after the first build are listed in `prompt-log.md`)
+**Pair:** Edgars Zeltmanis (alone, no pair) **Topic:** own project: personal site, new page "Work with me" · **Version:** 3 (changes after the first build are listed in `prompt-log.md`)
 
 > Drafted at home with AI (Claude) from the design tokens of my EPA 3 style guide ("Mist"); the page itself is new and is built only from this spec.
 
@@ -46,7 +46,7 @@ Ratios calculated with the WCAG formula. No transparency: every colour is a soli
 
 - Type scale: one font family `system-ui, -apple-system, "Segoe UI", sans-serif`. Body 1rem, line-height 1.6. Small 0.875rem. h3 1.25rem. h2 `clamp(1.5rem, 1.2rem + 1.5vw, 2rem)`. h1 `clamp(2.25rem, 1.5rem + 4vw, 3.5rem)`. Headings: weight 500, line-height 1.2.
 - Spacing scale (6 steps): 0.25rem, 0.5rem, 1rem, 1.5rem, 2rem, 3rem (`--space-1` … `--space-6`). No other margin, padding or gap values.
-- Radius: pill 999px (buttons, nav links, tags), card 1.5rem (cards, notices, table wrapper, details), field 0.75rem (inputs, textarea). Shadow: one, on cards only (the only value with transparency): `0 0.75rem 2rem rgb(30 40 50 / 0.08)` light, `0 0.75rem 2rem rgb(0 0 0 / 0.4)` dark.
+- Radius: pill 999px (buttons, nav links, tags), card 1rem (cards, notices, table wrapper, details), field 0.75rem (inputs, textarea). Shadow: one, on cards only (the only value with transparency): `0 0.75rem 2rem rgb(30 40 50 / 0.08)` light, `0 0.75rem 2rem rgb(0 0 0 / 0.4)` dark.
 - Focus ring: 3px solid `--color-focus`, offset 3px, the same on every focusable element.
 - Border and size tokens: `--border-width` 1px, `--border-width-error` 2px, `--border-width-notice` 4px, `--focus-width` 3px, `--focus-offset` 3px, `--target-min-height` 24px. Font weights (500, 600) and line heights (1.2, 1.6) are tokens too.
 - Dark mode: only the colour and shadow tokens change, inside `@media (prefers-color-scheme: dark)`; plus `color-scheme: light dark` on `:root`.
@@ -90,9 +90,10 @@ Link targets outside this page: Home `../../../../project/index.html`, Studies `
    - Message (optional): `<textarea>`, min-height 8rem.
    - Submit: `<button type="submit">Send message</button>`, primary button look.
    Field look: surface background, text colour, 1px border `--color-border`, field radius, padding 0.5rem 1rem, width 100 %. States: hover = border in text colour (the invalid field keeps its error border on hover); focus-visible = focus ring; error = as above. The words "(required)" and "(optional)" are visible label text. The hint is a `<p>` between the label and the field.
-6. **Notice box** (two, under h2 "Good to know"): surface background, card radius, padding 1rem 1.5rem, 4px left border. Each is a `<p role="note">` and starts with a `<strong>` label, so the variant is not shown by colour only. The info label is in text colour.
+6. **Notice box** (three, under h2 "Good to know"): surface background, card radius, padding 1rem 1.5rem, 4px left border. Each is a `<p role="note">` and starts with a `<strong>` label, so the variant is not shown by colour only. The info label is in text colour.
    - Info: label "Info:", left border solid in accent colour, text "I usually answer within two working days."
-   - Warning: label "Warning:", left border dashed in warning colour, label in warning colour, text "Replies are slower during exam weeks in February." `role="note"` on both.
+   - Warning: label "Warning:", left border dashed in warning colour, label in warning colour, text "Replies are slower during exam weeks in February."
+   - Error: label "Error:", left border double in error colour, label in error colour, text "The contact form is offline right now." `role="note"` on all three.
 7. **Accordion:** three `<details>`, each surface background, card radius, 1px border `--color-line`, 0.5rem gap between them. `<summary>`: padding 1rem 1.5rem, weight 600, `cursor: pointer`; answer `<p>`: padding 0 1.5rem 1rem. States: summary hover = underline; focus-visible = focus ring; open = browser default marker turns. Content: "What is Aura?" → "A self-hosted AI assistant that runs on my own hardware. Details are on zeltmanis.com." (zeltmanis.com is a link) · "Are you open to collaboration?" → "Yes: AI, research and software projects." · "Where do you study?" → "Software Engineering at MUDT in Munich, in my third semester."
 8. **Footer:** top border 1px `--color-line`, padding 2rem top and bottom, muted text. Three blocks: (1) h2 "Contact" + `<address>`: Edgars Zeltmanis, Munich, Germany, `mailto:edgars@zeltmanis.com`; (2) h2 "Availability" + `<dl>`: Monday to Friday → replies within two working days; Weekend → no replies; (3) `<nav aria-label="Footer">` with a `<ul>`: Home, zeltmanis.com (`https://zeltmanis.com`), starit.lv (`https://starit.lv`). Footer h2 look like h3 (1.25rem). Links: text colour, underlined; hover = accent colour.
 

@@ -26,6 +26,8 @@ No row has the cause "AI": the checks found no mistake that the AI made against 
 | 5.5 Form | "Name (required)" | "(required)" / "(optional)" are visible label text; the hint is a `<p>` between label and field | two people could build it differently |
 | 5.6 Notice | element not named | `<p role="note">`, info label in text colour | missing |
 | 6 Constraints | "no `<div>` where a semantic element exists" | three layout wrappers allowed and named | impossible to follow literally |
+| 5.6 Notice | two variants (info, warning) | third variant: error (double border, error colour) | change request 1, done by hand without AI |
+| 3 Tokens | card radius 1.5rem | 1rem | change request 2, done by hand without AI: one token in `:root` (A) and in `@theme` (B) |
 
 ## Code we did not understand at first (and what we found out)
 
